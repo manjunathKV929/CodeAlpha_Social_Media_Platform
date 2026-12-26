@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Post — ConnectSphere{% endblock %}
+
+{% block content %}
+<div id="post-detail-root" class="stack-lg" data-post-id="{{ post_id }}">
+  <div>
+    <a class="btn btn-secondary btn-sm" href="{% url 'core:feed' %}">Back to feed</a>
+  </div>
+
+  <section aria-label="Post details">
+    <div id="post-detail-status" class="state-box">Loading post...</div>
+    <div id="post-detail-container"></div>
+  </section>
+
+  <section id="comments-section" class="card stack-md hidden" aria-labelledby="comments-heading">
+    <h2 id="comments-heading" class="page-title">Comments</h2>
+
+    <div id="comment-error" class="alert alert-error hidden" role="alert"></div>
+
+    <form id="comment-create-form" class="stack-sm" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="comment-content">Add a comment</label>
+        <textarea class="form-textarea" id="comment-content" name="content" rows="2" maxlength="1000" placeholder="Write a reply..." required></textarea>
+        <div class="form-footer-row">
+          <span class="field-error" data-error-for="content"></span>
+          <span class="form-hint" id="comment-char-count">0 / 1000</span>
+        </div>
+      </div>
+      <div class="form-footer-row">
+        <span></span>
+        <button type="submit" class="btn btn-primary btn-sm" id="comment-submit-btn">Post comment</button>
+      </div>
+    </form>
+
+    <div id="comments-status" class="state-box hidden"></div>
+    <div id="comments-list"></div>
+
+    <div id="comments-pagination" class="pagination-bar hidden">
+      <button type="button" class="btn btn-secondary btn-sm" id="comments-prev-btn">Previous</button>
+      <span id="comments-page-info" class="form-hint"></span>
+      <button type="button" class="btn btn-secondary btn-sm" id="comments-next-btn">Next</button>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'js/post-detail.js' %}"></script>
+{% endblock %}

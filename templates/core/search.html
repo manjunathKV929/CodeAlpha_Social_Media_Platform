@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Search Users — ConnectSphere{% endblock %}
+
+{% block content %}
+<div class="stack-lg">
+  <header class="page-header">
+    <h1 class="page-title">Search Users</h1>
+    <p class="page-subtitle">Find accounts by username and follow people.</p>
+  </header>
+
+  <section class="card">
+    <form id="user-search-form" class="form-footer-row" role="search">
+      <div class="form-group" style="flex: 1;">
+        <label class="form-label" for="search-query">Username</label>
+        <input class="form-input" id="search-query" name="q" type="search" placeholder="Search by username..." maxlength="60">
+      </div>
+      <button type="submit" class="btn btn-primary" id="search-submit-btn" style="align-self: flex-end;">Search</button>
+    </form>
+  </section>
+
+  <section aria-labelledby="search-results-heading" class="stack-md">
+    <h2 id="search-results-heading" class="sr-only">Search results</h2>
+    <div id="search-status" class="state-box">Loading users...</div>
+    <div id="search-results" class="stack-sm hidden"></div>
+    <div id="search-pagination" class="pagination-bar hidden">
+      <button type="button" class="btn btn-secondary" id="search-prev-btn">Previous</button>
+      <span id="search-page-info" class="form-hint"></span>
+      <button type="button" class="btn btn-secondary" id="search-next-btn">Next</button>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'js/search.js' %}"></script>
+{% endblock %}

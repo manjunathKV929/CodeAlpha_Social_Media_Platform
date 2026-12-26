@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home Feed — ConnectSphere{% endblock %}
+
+{% block content %}
+<div class="stack-lg">
+  <header class="page-header">
+    <h1 class="page-title">Home Feed</h1>
+    <p class="page-subtitle">Posts from you and people you follow.</p>
+  </header>
+
+  <section class="card stack-md" aria-labelledby="composer-heading">
+    <h2 id="composer-heading" class="sr-only">Create a post</h2>
+    <div id="composer-error" class="alert alert-error hidden" role="alert"></div>
+
+    <form id="post-create-form" class="stack-md" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="post-content">Share an update</label>
+        <textarea class="form-textarea" id="post-content" name="content" rows="3" maxlength="2000" placeholder="What are you working on today?" required></textarea>
+        <div class="form-footer-row">
+          <span class="field-error" data-error-for="content"></span>
+          <span class="form-hint" id="post-char-count">0 / 2000</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="post-image">Attach image (optional)</label>
+        <input class="form-input" id="post-image" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+        <span class="form-hint">JPEG, PNG, WEBP, or GIF up to 5 MB.</span>
+        <span class="field-error" data-error-for="image"></span>
+        <div id="post-image-preview-box" class="image-preview-box hidden">
+          <img id="post-image-preview" class="image-preview-thumb" alt="Selected post image preview" src="">
+          <button type="button" class="btn btn-secondary btn-sm" id="post-image-clear-btn">Remove selected image</button>
+        </div>
+      </div>
+
+      <div class="form-footer-row">
+        <span class="form-hint">Posts appear in your followers' feeds.</span>
+        <button type="submit" class="btn btn-primary" id="post-submit-btn">Publish post</button>
+      </div>
+    </form>
+  </section>
+
+  <section aria-labelledby="feed-list-heading" class="stack-md">
+    <h2 id="feed-list-heading" class="sr-only">Feed posts</h2>
+    <div id="feed-status" class="state-box">Loading your feed...</div>
+    <div id="feed-list" class="stack-md hidden"></div>
+    <div id="feed-pagination" class="pagination-bar hidden">
+      <button type="button" class="btn btn-secondary" id="feed-prev-btn">Previous</button>
+      <span id="feed-page-info" class="form-hint"></span>
+      <button type="button" class="btn btn-secondary" id="feed-next-btn">Next</button>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'js/feed.js' %}"></script>
+{% endblock %}

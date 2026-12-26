@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Create account — ConnectSphere{% endblock %}
+{% block main_class %}auth-container{% endblock %}
+
+{% block content %}
+<section class="card stack-md" aria-labelledby="register-heading">
+  <div>
+    <h1 id="register-heading" class="page-title">Create account</h1>
+    <p class="page-subtitle">Join ConnectSphere to share updates and follow people.</p>
+  </div>
+
+  <div id="register-error" class="alert alert-error hidden" role="alert"></div>
+
+  <form id="register-form" class="stack-md" novalidate>
+    <div class="form-group">
+      <label class="form-label" for="reg-username">Username</label>
+      <input class="form-input" id="reg-username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="30">
+      <span class="form-hint">3–30 characters: letters, numbers, '.', '_', or '-'.</span>
+      <span class="field-error" data-error-for="username"></span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="reg-display-name">Display name (optional)</label>
+      <input class="form-input" id="reg-display-name" name="display_name" type="text" autocomplete="name" maxlength="80">
+      <span class="field-error" data-error-for="display_name"></span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="reg-email">Email</label>
+      <input class="form-input" id="reg-email" name="email" type="email" autocomplete="email" required maxlength="254">
+      <span class="field-error" data-error-for="email"></span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="reg-password">Password</label>
+      <input class="form-input" id="reg-password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128">
+      <span class="form-hint">At least 8 characters; avoid common or purely numeric passwords.</span>
+      <span class="field-error" data-error-for="password"></span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="reg-password-confirm">Confirm password</label>
+      <input class="form-input" id="reg-password-confirm" name="password_confirm" type="password" autocomplete="new-password" required minlength="8" maxlength="128">
+      <span class="field-error" data-error-for="password_confirm"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary" id="register-submit-btn">Create account</button>
+  </form>
+
+  <p class="page-subtitle">
+    Already have an account? <a href="{% url 'core:login' %}">Sign in</a>.
+  </p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'js/auth.js' %}"></script>
+{% endblock %}

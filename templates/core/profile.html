@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ target_username }} — ConnectSphere{% endblock %}
+
+{% block content %}
+<div id="profile-root" class="stack-lg" data-profile-user-id="{{ target_user_id }}">
+  <section id="profile-card" class="card" aria-labelledby="profile-heading">
+    <div id="profile-loading" class="state-box">Loading profile...</div>
+    <div id="profile-error" class="alert alert-error hidden" role="alert"></div>
+
+    <div id="profile-content" class="hidden">
+      <div class="profile-header-top">
+        <div class="profile-identity">
+          <img id="profile-avatar" class="avatar avatar-lg" src="{% static 'img/default-avatar.svg' %}" alt="Profile avatar">
+          <div>
+            <h1 id="profile-heading" class="profile-name"></h1>
+            <p id="profile-username" class="profile-handle"></p>
+          </div>
+        </div>
+        <div id="profile-actions"></div>
+      </div>
+
+      <p id="profile-bio" class="profile-bio hidden"></p>
+
+      <ul id="profile-meta" class="profile-meta-list"></ul>
+
+      <div class="profile-stats" role="tablist" aria-label="Profile sections">
+        <button type="button" class="stat-tab" role="tab" id="tab-posts" aria-selected="true" data-tab="posts">
+          <span id="stat-posts-count">0</span> Posts
+        </button>
+        <button type="button" class="stat-tab" role="tab" id="tab-followers" aria-selected="false" data-tab="followers">
+          <span id="stat-followers-count">0</span> Followers
+        </button>
+        <button type="button" class="stat-tab" role="tab" id="tab-following" aria-selected="false" data-tab="following">
+          <span id="stat-following-count">0</span> Following
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="profile-panel-heading" class="stack-md">
+    <h2 id="profile-panel-heading" class="sr-only">Profile activity</h2>
+    <div id="profile-list-status" class="state-box hidden"></div>
+    <div id="profile-list-container" class="stack-md"></div>
+    <div id="profile-pagination" class="pagination-bar hidden">
+      <button type="button" class="btn btn-secondary" id="profile-prev-btn">Previous</button>
+      <span id="profile-page-info" class="form-hint"></span>
+      <button type="button" class="btn btn-secondary" id="profile-next-btn">Next</button>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'js/profile.js' %}"></script>
+{% endblock %}

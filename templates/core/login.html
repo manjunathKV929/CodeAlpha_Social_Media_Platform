@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Sign in — ConnectSphere{% endblock %}
+{% block main_class %}auth-container{% endblock %}
+
+{% block content %}
+<section class="card stack-md" aria-labelledby="login-heading">
+  <div>
+    <h1 id="login-heading" class="page-title">Sign in</h1>
+    <p class="page-subtitle">Welcome back to ConnectSphere.</p>
+  </div>
+
+  <div id="login-error" class="alert alert-error hidden" role="alert"></div>
+
+  <form id="login-form" class="stack-md" novalidate>
+    <div class="form-group">
+      <label class="form-label" for="login-username">Username</label>
+      <input class="form-input" id="login-username" name="username" type="text" autocomplete="username" required maxlength="150">
+      <span class="field-error" data-error-for="username"></span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="login-password">Password</label>
+      <input class="form-input" id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="128">
+      <span class="field-error" data-error-for="password"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary" id="login-submit-btn">Sign in</button>
+  </form>
+
+  <p class="page-subtitle">
+    New to ConnectSphere? <a href="{% url 'core:register' %}">Create an account</a>.
+  </p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'js/auth.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Edit Profile — ConnectSphere{% endblock %}
+
+{% block content %}
+<div id="edit-profile-root" class="stack-lg">
+  <header class="page-header">
+    <h1 class="page-title">Edit Profile</h1>
+    <p class="page-subtitle">Update your public profile details.</p>
+  </header>
+
+  <section class="card stack-md" aria-label="Profile settings form">
+    <div id="edit-profile-loading" class="state-box">Loading your profile...</div>
+    <div id="edit-profile-error" class="alert alert-error hidden" role="alert"></div>
+    <div id="edit-profile-success" class="alert alert-success hidden" role="status"></div>
+
+    <form id="edit-profile-form" class="stack-md hidden" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="ep-avatar">Avatar image</label>
+        <div class="image-preview-box">
+          <img id="ep-avatar-preview" class="avatar avatar-lg" src="{% static 'img/default-avatar.svg' %}" alt="Current avatar preview">
+          <div class="stack-sm">
+            <input class="form-input" id="ep-avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+            <label class="form-hint">
+              <input type="checkbox" id="ep-remove-avatar" name="remove_avatar">
+              Remove current avatar
+            </label>
+          </div>
+        </div>
+        <span class="field-error" data-error-for="avatar"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="ep-display-name">Display name</label>
+        <input class="form-input" id="ep-display-name" name="display_name" type="text" maxlength="80">
+        <span class="field-error" data-error-for="display_name"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="ep-bio">Bio</label>
+        <textarea class="form-textarea" id="ep-bio" name="bio" rows="3" maxlength="500"></textarea>
+        <div class="form-footer-row">
+          <span class="field-error" data-error-for="bio"></span>
+          <span class="form-hint" id="ep-bio-count">0 / 500</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="ep-website">Website</label>
+        <input class="form-input" id="ep-website" name="website" type="url" maxlength="200" placeholder="https://example.com">
+        <span class="field-error" data-error-for="website"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="ep-location">Location</label>
+        <input class="form-input" id="ep-location" name="location" type="text" maxlength="80">
+        <span class="field-error" data-error-for="location"></span>
+      </div>
+
+      <div class="form-footer-row">
+        <a class="btn btn-secondary" href="{% url 'core:profile' request.user.id %}">Back to profile</a>
+        <button type="submit" class="btn btn-primary" id="ep-submit-btn">Save changes</button>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'js/profile.js' %}"></script>
+{% endblock %}
