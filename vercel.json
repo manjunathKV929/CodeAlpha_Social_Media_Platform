@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "django",
+  "functions": {
+    "connectsphere/wsgi.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{.venv/**,.git/**,ConnectSphere_Documentation/**,media/**,db.sqlite3}"
+    }
+  }
+}

@@ -34,6 +34,28 @@ def _env_list(name: str, default: list[str] | None = None) -> list[str]:
     return [item.strip() for item in raw.split(",") if item.strip()]
 
 
+def _append_vercel_origins(
+    allowed_hosts: list[str],
+    csrf_origins: list[str],
+    env: dict[str, str] | os._Environ[str] | None = None,
+) -> tuple[list[str], list[str]]:
+    """Include Vercel-assigned hostnames and HTTPS origins when running on Vercel."""
+    environ = env if env is not None else os.environ
+    hosts = list(allowed_hosts)
+    origins = list(csrf_origins)
+    if environ.get("VERCEL"):
+        for var in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+            host = environ.get(var, "").strip()
+            if host:
+                if host not in hosts:
+                    hosts.append(host)
+                origin = f"https://{host}"
+                if origin not in origins:
+                    origins.append(origin)
+    return hosts, origins
+
+
+IS_VERCEL = bool(os.environ.get("VERCEL"))
 TESTING = "test" in sys.argv
 DEBUG = _env_bool("DJANGO_DEBUG", default=False)
 
@@ -46,12 +68,13 @@ if not SECRET_KEY:
             "DJANGO_SECRET_KEY must be set when DJANGO_DEBUG is False."
         )
 
-ALLOWED_HOSTS = _env_list(
-    "DJANGO_ALLOWED_HOSTS",
-    default=["127.0.0.1", "localhost"] if (DEBUG or TESTING) else [],
+ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS = _append_vercel_origins(
+    _env_list(
+        "DJANGO_ALLOWED_HOSTS",
+        default=["127.0.0.1", "localhost"] if (DEBUG or TESTING) else [],
+    ),
+    _env_list("CSRF_TRUSTED_ORIGINS", default=[]),
 )
-
-CSRF_TRUSTED_ORIGINS = _env_list("CSRF_TRUSTED_ORIGINS", default=[])
 
 
 INSTALLED_APPS = [
@@ -103,7 +126,7 @@ if database_url:
     DATABASES = {
         "default": dj_database_url.parse(
             database_url,
-            conn_max_age=600,
+            conn_max_age=0 if IS_VERCEL else 600,
             ssl_require=not (DEBUG or TESTING),
         )
     }

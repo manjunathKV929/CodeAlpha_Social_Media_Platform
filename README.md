@@ -74,7 +74,7 @@ Run the full test suite:
 ```bash
 python manage.py test -v 2
 ```
-Latest observed run: **25 tests in 120.124s — `OK`** (covering registration, login/logout, CSRF enforcement, anonymous 401 checks, profile privacy & ownership, safe image decoding & sanitization, post CRUD & permissions, comment lifecycle, like & follow DB constraints, self-follow prevention, personalized feed filtering & pagination, and login throttling).
+Latest observed run: **26 tests in 81.297s — `OK`** (covering registration, login/logout, CSRF enforcement, anonymous 401 checks, profile privacy & ownership, safe image decoding & sanitization, post CRUD & permissions, comment lifecycle, like & follow DB constraints, self-follow prevention, personalized feed filtering & pagination, login throttling, and Vercel host/CSRF configuration).
 
 ## Production & Deployment Checklist
 
@@ -85,3 +85,9 @@ Latest observed run: **25 tests in 120.124s — `OK`** (covering registration, l
 - Run `python manage.py collectstatic --noinput` (served via WhiteNoise) and `python manage.py migrate`.
 - Configure persistent, access-controlled object/volume storage for `MEDIA_ROOT` before deploying to production.
 - Verify with `python manage.py check --deploy` (passes with 0 issues when production env vars are set).
+
+## Deploying to Vercel
+
+This repository includes [vercel.json](vercel.json) (`"framework": "django"`, `connectsphere/wsgi.py` entrypoint) and `.vercelignore`, plus automatic `VERCEL_*` hostname/CSRF support in `connectsphere/settings.py`.
+
+See [DEPLOYMENT.md](ConnectSphere_Documentation/docs/DEPLOYMENT.md#vercel-deployment-step-by-step) for the complete step-by-step Vercel + Neon Postgres deployment guide.

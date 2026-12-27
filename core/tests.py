@@ -12,6 +12,7 @@ from PIL import Image
 from rest_framework.test import APIClient
 
 from accounts.services import register_user
+from connectsphere.settings import _append_vercel_origins
 from core.upload_validators import validate_and_sanitize_image
 
 User = get_user_model()
@@ -130,3 +131,33 @@ class RateLimitSecurityTests(TestCase):
             )
             statuses.append(res.status_code)
         self.assertIn(429, statuses)
+
+
+class VercelConfigHelperTests(TestCase):
+    def test_append_vercel_origins_adds_hosts_and_https_csrf_origins(self):
+        hosts, origins = _append_vercel_origins(
+            ["custom.example.com"],
+            ["https://custom.example.com"],
+            env={
+                "VERCEL": "1",
+                "VERCEL_URL": "connectsphere-abc.vercel.app",
+                "VERCEL_PROJECT_PRODUCTION_URL": "connectsphere.vercel.app",
+            },
+        )
+        self.assertEqual(
+            hosts,
+            [
+                "custom.example.com",
+                "connectsphere-abc.vercel.app",
+                "connectsphere.vercel.app",
+            ],
+        )
+        self.assertEqual(
+            origins,
+            [
+                "https://custom.example.com",
+                "https://connectsphere-abc.vercel.app",
+                "https://connectsphere.vercel.app",
+            ],
+        )
+
